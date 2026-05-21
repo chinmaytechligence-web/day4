@@ -1,0 +1,65 @@
+export const initialState = {
+  cart: [],
+};
+
+export function cartReducer(state, action) {
+  switch (action.type) {
+    case "ADD_TO_CART":
+      
+      // check for existing item
+      const existingItem = state.cart.find(
+        (item) => item.id === action.payload.id
+      );
+
+      // if item exist then increase quantity by 1 
+      if (existingItem) {
+        return {
+          ...state,
+          cart: state.cart.map((item) =>
+            item.id === action.payload.id
+              ? { ...item, quantity: item.quantity + 1 }
+              : item
+          )
+        };
+      }
+      return {
+        ...state,
+        cart: [
+          ...state.cart,
+          { ...action.payload, quantity: 1 }
+        ]
+      };
+
+    case "INCREASE_QUANTITY":
+      return {
+        ...state,
+        cart: state.cart.map((item) =>
+          item.id === action.payload
+            ? {
+                ...item,
+                quantity: item.quantity + 1,
+              }
+            : item
+        ),
+      };
+    
+    case "DECREASE_QUANTITY":
+      return {
+        ...state,
+        cart: state.cart
+          .map((item) =>
+            item.id === action.payload
+              ? {
+                  ...item,
+                  quantity: item.quantity - 1,
+                }
+              : item
+          )
+          .filter((item) => item.quantity > 0),
+      };
+
+    default:
+      return state;
+  }
+}
+
